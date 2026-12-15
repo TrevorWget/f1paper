@@ -28,9 +28,15 @@ Windows and Linux.
 
 ```bash
 python -m venv .venv
-. .venv/Scripts/activate   # Windows PowerShell: .venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
+. .venv/bin/activate   # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pip install -e ".[dev]" --no-deps
 ```
+
+`requirements.txt` is the lockfile (pip-tools / `pip-compile`, including the
+`dev` extra). The first install checks every package hash and does not float
+to newer releases. `--no-deps` then installs this project without resolving
+another set of versions.
 
 Copy the example config and environment files and fill in credentials:
 
@@ -112,6 +118,13 @@ See `config.example.yaml` for the full schema.
 
 ```bash
 pytest
+```
+
+Regenerate `requirements.txt` with Python 3.11, the minimum in
+`requires-python`, so the pins stay installable on every supported interpreter:
+
+```bash
+pip-compile --extra=dev --generate-hashes --strip-extras --output-file=requirements.txt pyproject.toml
 ```
 
 ## Caveats
