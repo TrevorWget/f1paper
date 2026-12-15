@@ -18,7 +18,7 @@ if (-not $pythonCmd) {
     $pythonCmd = Get-Command py -ErrorAction SilentlyContinue
 }
 if (-not $pythonCmd) {
-    Write-Error "Could not find 'python' or 'py' on PATH. Install Python and ensure f1paper is installed (pip install -e .) before running this script."
+    Write-Error "Could not find 'python' or 'py' on PATH. Install Python and ensure f1paper is installed (pip install -r requirements.txt, then pip install -e . --no-deps) before running this script."
     exit 1
 }
 

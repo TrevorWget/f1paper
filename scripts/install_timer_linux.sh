@@ -8,7 +8,7 @@ RUN_TIME="${1:-09:00}"
 
 PYTHON_BIN="$(command -v python3 || command -v python)"
 if [ -z "${PYTHON_BIN}" ]; then
-    echo "Could not find python3/python on PATH. Install Python and 'pip install -e .' this project first." >&2
+    echo "Could not find python3/python on PATH. Install Python, then 'pip install -r requirements.txt' and 'pip install -e . --no-deps' in this project first." >&2
     exit 1
 fi
 
